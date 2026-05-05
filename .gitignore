@@ -141,3 +141,32 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+
+# ========================
+# Environment
+# ========================
+!.env.example
+
+# ========================
+# OS Files
+# ========================
+.DS_Store
+Thumbs.db
+
+# ========================
+# Editor / IDE
+# ========================
+.vscode/
+.idea/
+
+# ========================
+# Local Uploads (dev only)
+# ========================
+backend/uploads/
+
+# ========================
+# Build Output
+# ========================
+frontend/dist/
+build/Release

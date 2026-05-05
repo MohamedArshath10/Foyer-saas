@@ -1,0 +1,61 @@
+Foyer/
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   │   ├── db.js
+│   │   │   └── cloudinary.js
+│   │   ├── middleware/
+│   │   │   ├── auth.js
+│   │   │   ├── roleCheck.js
+│   │   │   └── errorHandler.js
+│   │   ├── modules/
+│   │   │   ├── auth/
+│   │   │   │   ├── auth.routes.js
+│   │   │   │   ├── auth.controller.js
+│   │   │   │   └── auth.service.js
+│   │   │   ├── projects/
+│   │   │   │   ├── project.routes.js
+│   │   │   │   ├── project.controller.js
+│   │   │   │   └── project.service.js
+│   │   │   ├── files/
+│   │   │   │   ├── file.routes.js
+│   │   │   │   ├── file.controller.js
+│   │   │   │   └── file.service.js
+│   │   │   └── portal/
+│   │   │       ├── portal.routes.js
+│   │   │       ├── portal.controller.js
+│   │   │       └── portal.service.js
+│   │   ├── utils/
+│   │   │   ├── generateToken.js
+│   │   │   ├── mailer.js
+│   │   │   └── slugify.js
+│   │   └── app.js
+│   ├── .env
+│   ├── .gitignore
+│   ├── package.json
+│   └── server.js
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   │   ├── common/        # Reusable UI (Button, Input, Modal)
+│   │   │   ├── freelancer/    # Freelancer dashboard components
+│   │   │   └── client/        # Client portal components
+│   │   ├── pages/
+│   │   │   ├── Login.jsx
+│   │   │   ├── Register.jsx
+│   │   │   ├── Dashboard.jsx  # Freelancer dashboard
+│   │   │   └── Portal.jsx     # Client-facing portal (slug-based)
+│   │   ├── hooks/             # Custom React hooks
+│   │   ├── context/           # Auth context / global state
+│   │   ├── services/          # Axios API call functions
+│   │   ├── utils/
+│   │   └── App.jsx
+│   ├── .env
+│   ├── index.html
+│   └── package.json
+│
+├── .gitignore                 # Root-level gitignore
+└── README.md

@@ -1,0 +1,181 @@
+
+<style>
+  .roadmap { padding: 1.5rem 0; font-family: var(--font-sans); }
+  .phase-card { border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 1.25rem; overflow: hidden; }
+  .phase-header { display: flex; align-items: center; gap: 12px; padding: 14px 18px; cursor: pointer; user-select: none; }
+  .phase-header:hover { background: var(--color-background-secondary); }
+  .phase-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .phase-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); flex: 1; }
+  .phase-meta { font-size: 12px; color: var(--color-text-secondary); white-space: nowrap; }
+  .chevron { font-size: 12px; color: var(--color-text-tertiary); transition: transform 0.2s; }
+  .phase-body { padding: 0 18px 16px; display: none; }
+  .phase-body.open { display: block; }
+  .task-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .task { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; }
+  .task-label { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .task-title { font-size: 13px; color: var(--color-text-primary); line-height: 1.5; }
+  .divider { height: 1px; background: var(--color-border-tertiary); margin: 12px 0; }
+  .note { font-size: 12px; color: var(--color-text-secondary); padding: 8px 12px; background: var(--color-background-secondary); border-left: 3px solid var(--color-border-secondary); border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; margin-top: 10px; }
+  .p1 .phase-badge { background: #EEEDFE; color: #3C3489; }
+  .p2 .phase-badge { background: #E1F5EE; color: #085041; }
+  .p3 .phase-badge { background: #FAEEDA; color: #633806; }
+  .p4 .phase-badge { background: #E6F1FB; color: #0C447C; }
+  .p5 .phase-badge { background: #FAECE7; color: #4A1B0C; }
+  @media (prefers-color-scheme: dark) {
+    .p1 .phase-badge { background: #26215C; color: #CECBF6; }
+    .p2 .phase-badge { background: #04342C; color: #9FE1CB; }
+    .p3 .phase-badge { background: #412402; color: #FAC775; }
+    .p4 .phase-badge { background: #042C53; color: #B5D4F4; }
+    .p5 .phase-badge { background: #4A1B0C; color: #F5C4B3; }
+  }
+</style>
+
+<div class="roadmap">
+
+  <div class="phase-card p1">
+    <div class="phase-header" onclick="toggle(this)">
+      <span class="phase-badge">Phase 1</span>
+      <span class="phase-title">Project setup & database</span>
+      <span class="phase-meta">Week 1</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="phase-body open">
+      <div class="task-grid">
+        <div class="task"><div class="task-label">Backend</div><div class="task-title">Init Node + Express project, folder structure</div></div>
+        <div class="task"><div class="task-label">Frontend</div><div class="task-title">Init React app with React Router setup</div></div>
+        <div class="task"><div class="task-label">Database</div><div class="task-title">Design & create all MySQL tables (users, projects, milestones, files, feedback, invites)</div></div>
+        <div class="task"><div class="task-label">Config</div><div class="task-title">Setup .env, db.js connection pool, Cloudinary config</div></div>
+      </div>
+      <div class="note">Goal: Empty app runs, database is connected, no crashes.</div>
+    </div>
+  </div>
+
+  <div class="phase-card p1">
+    <div class="phase-header" onclick="toggle(this)">
+      <span class="phase-badge">Phase 2</span>
+      <span class="phase-title">Authentication</span>
+      <span class="phase-meta">Week 1–2</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="phase-body">
+      <div class="task-grid">
+        <div class="task"><div class="task-label">API</div><div class="task-title">POST /auth/register — hash password with bcrypt, save to users table</div></div>
+        <div class="task"><div class="task-label">API</div><div class="task-title">POST /auth/login — verify password, return JWT token</div></div>
+        <div class="task"><div class="task-label">Middleware</div><div class="task-title">authMiddleware.js — verify JWT on every protected route</div></div>
+        <div class="task"><div class="task-label">Frontend</div><div class="task-title">Register & Login pages, store JWT in localStorage, redirect on success</div></div>
+      </div>
+      <div class="note">Goal: A freelancer can register and log in. Wrong password is rejected. Token is required to call any API.</div>
+    </div>
+  </div>
+
+  <div class="phase-card p2">
+    <div class="phase-header" onclick="toggle(this)">
+      <span class="phase-badge">Phase 3</span>
+      <span class="phase-title">Clients & projects (CRUD)</span>
+      <span class="phase-meta">Week 2</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="phase-body">
+      <div class="task-grid">
+        <div class="task"><div class="task-label">API</div><div class="task-title">GET/POST /clients — list and create clients linked to logged-in freelancer</div></div>
+        <div class="task"><div class="task-label">API</div><div class="task-title">GET/POST /projects — list and create projects linked to a client</div></div>
+        <div class="task"><div class="task-label">API</div><div class="task-title">POST /milestones — add milestones to a project with order & status</div></div>
+        <div class="task"><div class="task-label">Frontend</div><div class="task-title">Dashboard page — list all projects with status cards</div></div>
+        <div class="task"><div class="task-label">Frontend</div><div class="task-title">Create project form — name, client, deadline, add milestones</div></div>
+        <div class="task"><div class="task-label">Frontend</div><div class="task-title">Project detail page — show milestones in order with current status</div></div>
+      </div>
+      <div class="note">Goal: Freelancer can create a client, attach a project, add milestones, and see everything on their dashboard.</div>
+    </div>
+  </div>
+
+  <div class="phase-card p3">
+    <div class="phase-header" onclick="toggle(this)">
+      <span class="phase-badge">Phase 4</span>
+      <span class="phase-title">File uploads</span>
+      <span class="phase-meta">Week 3</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="phase-body">
+      <div class="task-grid">
+        <div class="task"><div class="task-label">Backend</div><div class="task-title">Install Multer, configure memory storage for file handling</div></div>
+        <div class="task"><div class="task-label">Backend</div><div class="task-title">Connect Cloudinary SDK, upload buffer from Multer → get back URL</div></div>
+        <div class="task"><div class="task-label">API</div><div class="task-title">POST /files/upload — save Cloudinary URL + milestone_id to files table</div></div>
+        <div class="task"><div class="task-label">API</div><div class="task-title">GET /files/:milestone_id — return list of files for a milestone</div></div>
+        <div class="task"><div class="task-label">Frontend</div><div class="task-title">FileUploader component — drag/drop or browse, show upload progress</div></div>
+        <div class="task"><div class="task-label">Frontend</div><div class="task-title">Show uploaded files per milestone with download links</div></div>
+      </div>
+      <div class="note">Goal: Freelancer uploads a file on a milestone, it appears with a download link. No files stored locally — all on Cloudinary.</div>
+    </div>
+  </div>
+
+  <div class="phase-card p3">
+    <div class="phase-header" onclick="toggle(this)">
+      <span class="phase-badge">Phase 5</span>
+      <span class="phase-title">Client invite system</span>
+      <span class="phase-meta">Week 3</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="phase-body">
+      <div class="task-grid">
+        <div class="task"><div class="task-label">Backend</div><div class="task-title">Install Nodemailer, configure SMTP (Gmail or Mailtrap for dev)</div></div>
+        <div class="task"><div class="task-label">API</div><div class="task-title">POST /invites/:projectId — generate unique token, save to invites table with expiry</div></div>
+        <div class="task"><div class="task-label">API</div><div class="task-title">Send invite email with link → /portal/:token</div></div>
+        <div class="task"><div class="task-label">API</div><div class="task-title">GET /invites/verify/:token — validate token, return project + client data, set client session</div></div>
+        <div class="task"><div class="task-label">Frontend</div><div class="task-title">"Invite client" button on project page, show success/fail toast</div></div>
+        <div class="task"><div class="task-label">Frontend</div><div class="task-title">Portal entry page at /portal/:token — verify token, redirect to client view</div></div>
+      </div>
+      <div class="note">Goal: Freelancer clicks "invite", client gets an email, clicks the link, and lands inside their portal — no password needed.</div>
+    </div>
+  </div>
+
+  <div class="phase-card p4">
+    <div class="phase-header" onclick="toggle(this)">
+      <span class="phase-badge">Phase 6</span>
+      <span class="phase-title">Client portal view</span>
+      <span class="phase-meta">Week 4</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="phase-body">
+      <div class="task-grid">
+        <div class="task"><div class="task-label">Frontend</div><div class="task-title">ClientPortal.jsx — show project name, freelancer branding, progress bar</div></div>
+        <div class="task"><div class="task-label">Frontend</div><div class="task-title">Milestone timeline — each milestone shows status, files, and action buttons</div></div>
+        <div class="task"><div class="task-label">Frontend</div><div class="task-title">FeedbackBox component — client types a comment, submits per milestone</div></div>
+        <div class="task"><div class="task-label">API</div><div class="task-title">POST /feedback — save client feedback, linked to milestone + client</div></div>
+        <div class="task"><div class="task-label">API</div><div class="task-title">PATCH /milestones/:id/approve — mark milestone approved by client</div></div>
+        <div class="task"><div class="task-label">Backend</div><div class="task-title">Trigger Nodemailer email to freelancer on approval or new feedback</div></div>
+      </div>
+      <div class="note">Goal: Client sees their project, downloads files, approves milestones or leaves feedback. Freelancer gets notified instantly.</div>
+    </div>
+  </div>
+
+  <div class="phase-card p5">
+    <div class="phase-header" onclick="toggle(this)">
+      <span class="phase-badge">Phase 7</span>
+      <span class="phase-title">Polish & deploy</span>
+      <span class="phase-meta">Week 4–5</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="phase-body">
+      <div class="task-grid">
+        <div class="task"><div class="task-label">UX</div><div class="task-title">Add loading states, toast notifications, empty states for all pages</div></div>
+        <div class="task"><div class="task-label">Security</div><div class="task-title">Add rate limiting, validate all inputs, sanitize before DB queries</div></div>
+        <div class="task"><div class="task-label">Deploy</div><div class="task-title">Deploy backend on Render or Railway (free tier), set all env vars</div></div>
+        <div class="task"><div class="task-label">Deploy</div><div class="task-title">Deploy frontend on Vercel, point API calls to live backend URL</div></div>
+        <div class="task"><div class="task-label">DB</div><div class="task-title">Move MySQL to PlanetScale or Railway MySQL (free cloud DB)</div></div>
+        <div class="task"><div class="task-label">Demo</div><div class="task-title">Create a demo account + sample project for interviews</div></div>
+      </div>
+      <div class="note">Goal: App is live, accessible via a real URL, demoed in interviews in under 2 minutes.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chevron.textContent = isOpen ? '▶' : '▼';
+}
+</script>
